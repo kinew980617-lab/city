@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>美國人為何普遍住在郊區？—— 公路、汽車與制度構築的百年空間格局</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Briefing surface accents derived from palette */
+      --tag-warm-bg: #f5e6c4;
+      --button-secondary-border: #c8c4b8;
+      --tint-data-1: #eaf1f3;
+      --tint-data-2: #fdf5df;
+      --tint-data-3: #eaf3ef;
+      --tint-data-4: #f9ecea;
+
+      /* Fonts (Traditional Chinese paired with Briefing faces) */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --hairline-rule: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared tokens */
+      --positive: #2b6e52;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+
+      /* Type scale -- Narrative */
+      --display-size: clamp(2.25rem, 1.4rem + 3vw, 3.625rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.03125rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Reading column constraint for long prose */
+    .prose-col {
+      max-width: 66ch;
+    }
+    .prose-col p {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .prose-col p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Briefing Treatment #1: Dossier bar with signal-gold pill */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      line-height: 1.3;
+    }
+    .dossier-pill .en-code {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+    .dossier-meta .en-meta {
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Briefing Treatment #2: Editorial serif headline with petrol-slate standfirst */
+    .hero-header {
+      padding-top: var(--space-md);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--secondary);
+      max-width: 62ch;
+      margin: 0;
+    }
+
+    h2.section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+      max-width: 44ch;
+    }
+    h3.sub-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    /* Briefing Treatment #3: Crisp white bordered figure cards */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: 'Source Serif 4', var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+
+    /* Briefing Treatment #4: Numbered index badges */
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+    }
+    .index-badge {
+      display: inline-block;
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    /* Briefing Treatment #5: Warm stone sidebar / methodology callout */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-box-title {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs);
+    }
+    .aside-box p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    /* Headline KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .kpi-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .kpi-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .kpi-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .kpi-value {
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.375rem);
+    }
+    .kpi-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Section spacing & layout */
+    .briefing-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .split-narrative {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Buttons & Segmented controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--button-secondary-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+      text-align: left;
+      line-height: 1.3;
+    }
+    .btn:hover {
+      background: var(--surface-container);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn[aria-pressed="true"],
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn[aria-pressed="true"]:hover,
+    .btn.is-active:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-subtle {
+      background: var(--surface-container);
+      border-color: var(--outline-variant);
+      font-size: 0.875rem;
+      min-height: 44px;
+    }
+    .btn-subtle[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Tags & Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .chip-gold {
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+    }
+    .chip-slate {
+      background: var(--tint-data-1);
+      color: var(--secondary);
+    }
+    .chip-pine {
+      background: var(--tint-data-3);
+      color: var(--data-3);
+    }
+    .chip-brick {
+      background: var(--tint-data-4);
+      color: var(--data-4);
+    }
+
+    /* Interactive Panel Header */
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline-rule);
+      margin-bottom: var(--space-md);
+    }
+    .panel-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .panel-subtitle {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+    }
+
+    /* Anchor 1: Spatial Cross-Section */
+    .spatial-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .svg-stage {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .diag-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      justify-content: space-between;
+    }
+    .diag-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .mini-stat {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .mini-stat-label {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .mini-stat-val {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    /* Case Grid (Section 02) */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .case-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .case-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .case-city {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+    .case-highway {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--data-4);
+      background: var(--tint-data-4);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .case-body {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Anchor 2: Model T & Hidden Cost Simulator */
+    .milestone-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-lg);
+    }
+    .milestone-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-left: 2px solid var(--outline-variant);
+      padding-left: var(--space-sm);
+    }
+    .milestone-item:first-child {
+      border-left-color: var(--secondary);
+    }
+    .milestone-year {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .milestone-num {
+      font-family: 'Source Serif 4', var(--font-headline);
+      font-size: 1.375rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .milestone-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .policy-toggle {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .policy-toggle:hover {
+      background: var(--surface-container);
+    }
+    .policy-toggle[aria-pressed="true"] {
+      background: var(--surface-container-low);
+      box-shadow: inset 3px 0 0 var(--secondary);
+      border-color: var(--secondary);
+    }
+    .toggle-indicator {
+      flex-shrink: 0;
+      width: 38px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--data-context);
+      position: relative;
+      margin-top: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .toggle-indicator::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--surface-container-low);
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .policy-toggle[aria-pressed="true"] .toggle-indicator {
+      background: var(--secondary);
+    }
+    .policy-toggle[aria-pressed="true"] .toggle-indicator::after {
+      transform: translateX(16px);
+    }
+    .toggle-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      display: block;
+    }
+    .toggle-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: var(--space-xs);
+      line-height: 1.45;
+    }
+
+    .cost-meter-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+    .meter-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .meter-track {
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .meter-fill-visible {
+      background: var(--data-1);
+    }
+    .meter-fill-hidden {
+      background: var(--data-4);
+    }
+    .meter-fill-housing {
+      background: var(--data-2);
+    }
+
+    /* Anchor 3: Tiebout Sorting & Municipalities */
+    .metro-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .municipality-map {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+    }
+    .muni-tile {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .muni-tile:hover {
+      background: var(--tint-data-1);
+    }
+    .muni-tile[aria-pressed="true"] {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .muni-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+    .muni-en {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .muni-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .street-divider {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--badge-radius);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    .zoning-box {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--section-rule);
+    }
+
+    /* Comparison Table (Section 05) */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      text-align: left;
+    }
+    .briefing-table th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    .briefing-table td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline-rule);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .briefing-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Quote Card (Section 05) */
+    .quote-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .quote-text {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .quote-meta {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Anchor 4: Future Scenarios */
+    .future-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .future-card-btn {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .future-card-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .future-card-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .future-card-btn[aria-pressed="true"] .index-num {
+      color: var(--primary-container);
+    }
+    .future-card-btn[aria-pressed="true"] .future-sub {
+      color: var(--outline-variant);
+    }
+    .future-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .future-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* SVG color classes referencing tokens only */
+    .svg-label {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      fill: var(--on-surface);
+    }
+    .svg-label-muted {
+      font-family: var(--font-body);
+      font-size: 12px;
+      fill: var(--on-surface-variant);
+    }
+    .svg-mono {
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 600;
+      fill: var(--secondary);
+    }
+    .svg-ring-cbd {
+      fill: var(--surface-container-high);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+    }
+    .svg-ring-inner {
+      fill: var(--surface-container);
+      stroke: var(--outline-variant);
+      stroke-width: 1.2;
+    }
+    .svg-ring-suburb {
+      fill: var(--surface-container-low);
+      stroke: var(--outline-variant);
+      stroke-width: 1.2;
+      stroke-dasharray: 4 3;
+    }
+    .svg-highway {
+      stroke: var(--data-4);
+      stroke-width: 7;
+      fill: none;
+      stroke-linecap: round;
+    }
+    .svg-highway-bypass {
+      stroke: var(--data-1);
+      stroke-width: 4;
+      fill: none;
+      stroke-dasharray: 6 4;
+    }
+    .svg-rail {
+      stroke: var(--data-3);
+      stroke-width: 3;
+      fill: none;
+    }
+    .svg-pedestrian {
+      stroke: var(--data-3);
+      stroke-width: 6;
+      fill: none;
+      stroke-linecap: round;
+    }
+    .svg-pollution {
+      fill: var(--tint-data-4);
+      stroke: var(--data-4);
+      stroke-width: 1.5;
+      stroke-dasharray: 3 3;
+      opacity: 0.9;
+    }
+    .svg-commute-arrow {
+      stroke: var(--data-2);
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container query adaptation */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .diag-metrics {
+        grid-template-columns: 1fr;
+      }
+      .municipality-map {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .split-narrative,
+      .split-equal,
+      .spatial-grid,
+      .metro-layout {
+        grid-template-columns: 1fr;
+      }
+      .future-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- Masthead / Opening Dossier -->
+    <header class="hero-header">
+      <div class="dossier-bar">
+        <span class="dossier-pill">簡報專題 <span class="en-code">BRIEFING</span></span>
+        <span class="dossier-meta">城市空間與基礎設施研究 · <span class="en-meta">SUBURBANIZATION DOSSIER</span></span>
+      </div>
+      <h1 class="title">美國人為何普遍住在郊區？</h1>
+      <p class="standfirst">超過半數美國人口居住在連綿不斷的郊區型社區，這與巴黎、東京及中國大城市以市中心為核心的格局截然不同。這並非單純「喜歡大房子與院子」，而是高速公路佈局、汽車隱性補貼與地方自治制度百年來共同塑造的結構結果。</p>
+
+      <div class="kpi-grid">
+        <article class="figure-card kpi-card">
+          <div class="kpi-header">
+            <span class="index-badge">01</span>
+            <span class="kpi-label">居住人口比例</span>
+          </div>
+          <div class="value kpi-value">&gt; 50%</div>
+          <p class="kpi-desc">美國半數以上人口居住在郊區型社區；歐洲大城市的郊區居住比例則顯著低得多。</p>
+        </article>
+
+        <article class="figure-card kpi-card">
+          <div class="kpi-header">
+            <span class="index-badge">02</span>
+            <span class="kpi-label">1956 聯邦公路法案</span>
+          </div>
+          <div class="value kpi-value">40,000+ 英里</div>
+          <p class="kpi-desc">美國歷史上規模最大的公共工程，十餘年間建成橫貫全國且直接切穿市中心的高速路網。</p>
+        </article>
+
+        <article class="figure-card kpi-card">
+          <div class="kpi-header">
+            <span class="index-badge">03</span>
+            <span class="kpi-label">都會區制度碎裂度</span>
+          </div>
+          <div class="value kpi-value">100+ 自治市</div>
+          <p class="kpi-desc">僅大洛杉磯都會區即存在上百個獨立自治市，各自擁有獨立稅收、學區與治安立法權。</p>
+        </article>
+      </div>
+    </header>
+
+    <!-- Section 01: Core Paradox & US vs Europe/Asia Spatial Anatomy -->
+    <section class="briefing-section reveal-section" aria-labelledby="sec-01-title">
+      <div class="dossier-bar">
+        <span class="dossier-pill">01 · 空間對比</span>
+        <span class="dossier-meta"><span class="en-meta">SUBURBANIZATION VS. URBAN SPRAWL</span></span>
+      </div>
+      <h2 id="sec-01-title" class="section-heading">歐亞富人區集中在市中心，美國卻把市區變成了白天上班、夜晚空曠的辦公島</h2>
+
+      <div class="prose-col">
+        <p>提到美國人為何選擇郊區，直覺答案往往是房子大、地塊寬敞、學區好、公園多且空氣品質佳。但郊區生活也有明顯代價：文化與娛樂活動遠不如高密度城市豐富、通勤距離普遍很長，對不會開車的孩童與長者而言，生活其實相當不便。</p>
+        <p>然而，除了紐約等少數東海岸具備高密度軌道的超大城市外，絕大多數美國人在權衡之下仍住進了郊區。學術界將這種結構稱為<strong>郊區化（Suburbanization）</strong>；若強調城市無序外擴的負面代價，則稱為<strong>城市蔓延（Urban Sprawl）</strong>。反觀巴黎、東京與中國的大城市，核心地段始終是最昂貴且最令人嚮往的居住地。</p>
+      </div>
+
+      <div class="figure-card card-wrapper">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">跨洋都市空間結構對照：高速公路走線如何決定市中心命運</h3>
+            <p class="panel-subtitle">切換三種典型都會區空間模型，比較高速路對市中心宜居性與通勤半徑的結構性影響</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="都市空間模型選擇">
+            <button type="button" class="btn" id="btn-model-us" aria-pressed="true" onclick="selectUrbanModel('us')">美國模式（洛杉磯 / 底特律）</button>
+            <button type="button" class="btn" id="btn-model-paris" aria-pressed="false" onclick="selectUrbanModel('paris')">歐洲模式（巴黎）</button>
+            <button type="button" class="btn" id="btn-model-tokyo" aria-pressed="false" onclick="selectUrbanModel('tokyo')">東亞模式（東京）</button>
+          </div>
+        </div>
+
+        <div class="spatial-grid">
+          <div class="svg-stage">
+            <div class="btn-row" id="us-layer-controls">
+              <button type="button" class="btn btn-subtle" id="btn-us-commute" aria-pressed="true" onclick="setUsFocus('commute')">檢視：郊區通勤拉動（Drive until you qualify）</button>
+              <button type="button" class="btn btn-subtle" id="btn-us-damage" aria-pressed="false" onclick="setUsFocus('damage')">檢視：市中心切割與污染帶</button>
+            </div>
+            <svg id="urban-svg" viewBox="0 0 540 280" role="img" aria-label="都市空間結構示意圖"></svg>
+            <div class="dossier-meta" id="svg-caption">圖示說明：美國州際高速直接切穿高密度商業核心與歷史街區，將通勤半徑推向數十英里外。</div>
+          </div>
+
+          <div class="diag-box">
+            <div>
+              <span class="chip chip-slate" id="model-tag">雙重作用機制</span>
+              <h4 class="sub-heading" id="model-headline" style="margin-top: var(--space-sm);">直接切穿市中心：便利了遠郊駕車，卻摧毀了市區宜居性</h4>
+              <ul class="bullet-list" id="model-bullets"></ul>
+            </div>
+
+            <div class="diag-metrics">
+              <div class="mini-stat">
+                <span class="mini-stat-label">高速路佈局方式</span>
+                <span class="mini-stat-val" id="stat-routing">直穿市中心核心區</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-label">核心區居住結構</span>
+                <span class="mini-stat-val" id="stat-core">中產外移、白天辦公夜空城</span>
+              </div>
+            </div>
+
+            <div class="aside-box">
+              <h5 class="aside-box-title" id="model-aside-title">反高速公路運動（Freeway Revolts）的局限</h5>
+              <p id="model-aside-body">美國近年也曾出現拆除市中心高架路的社會運動，代表案例為波士頓「大開挖（Big Dig）」與舊金山大地震後拆除部分高架高速，但相較於全國龐大的路網，整體扭轉效果仍然有限。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Pillar 1 - Interstate Highway System -->
+    <section class="briefing-section reveal-section" aria-labelledby="sec-02-title">
+      <div class="dossier-bar">
+        <span class="dossier-pill">02 · 第一大核心支柱</span>
+        <span class="dossier-meta"><span class="en-meta">PILLAR 01 · INTERSTATE HIGHWAY SYSTEM</span></span>
+      </div>
+      <h2 id="sec-02-title" class="section-heading">1956年州際高速公路網：以冷戰戰略為名，完成對美國市中心的空間手術</h2>
+
+      <div class="split-narrative">
+        <div class="prose-col">
+          <p>1956年，美國國會通過《聯邦資助公路法案》（Federal-Aid Highway Act），開啟全美高速公路建設。這項被經濟史學界公認為美國史上規模最大的公共工程，在十餘年間建成了超過 4 萬英里的高速路網。表面上這是為了冷戰時期一旦開戰能快速轉移物資與人員，但在和平年代，它徹底改變了地點間的交通成本，重塑了戰後美國的空間格局。</p>
+          <p>關鍵差異不在於「有沒有高速公路」，而在於<strong>修建方式</strong>。美國公路並不避開人口稠密區，反而頻繁直接切穿工作機會最集中的市中心，將市區與邊緣郊區直接相連。這催生了一個全新的居住邏輯：<strong>「Drive until you qualify（開到你買得起房的地方為止）」</strong>——哪怕可負擔的房子在數十英里外，只要每天上高速就能直達市中心上班。</p>
+          <p>這項看似不合理的決策背後有兩層歷史邏輯：一是當時規劃理念片面強調「高效連接市中心與郊區以提升通勤效率」；二是政治象徵考量——在當年，將六車道、八車道甚至十車道與雙層高架的超級通道修進市中心，被視為「現代化」與「城市更新」的象徵。</p>
+        </div>
+
+        <aside class="aside-box">
+          <h3 class="aside-box-title">高速公路對市中心的「雙重作用」</h3>
+          <p style="margin-bottom: var(--space-sm);"><strong>推力（破壞宜居性）：</strong>沿線空氣品質惡化與長期噪音，迫使成千上萬居民搬遷、切斷歷史街區，讓高收入與中產家庭將市中心剔除出居住優先選項。</p>
+          <p><strong>拉力（擴大郊區版圖）：</strong>雙向四至五車道甚至雙層高架的超級通道，把遠郊農地直接納入市中心單日通勤圈，成為郊區化的物質基礎。</p>
+        </aside>
+      </div>
+
+      <div class="card-grid" aria-label="美國高速公路切割城市真實案例">
+        <article class="case-card">
+          <div class="case-card-top">
+            <span class="case-city">洛杉磯 Los Angeles</span>
+            <span class="case-highway">I-5 / I-10 / I-405</span>
+          </div>
+          <p class="case-body">居民得以住在東洛杉磯或南部的橘郡（Orange County），每日駕車通勤市區；但研究顯示，高速公路旁社區的兒童呼吸道問題（哮喘率）顯著高於平均水準。</p>
+        </article>
+
+        <article class="case-card">
+          <div class="case-card-top">
+            <span class="case-city">紐約 New York</span>
+            <span class="case-highway">Cross Bronx Exp.</span>
+          </div>
+          <p class="case-body">跨布朗克斯快速路將布朗克斯多個原本緊密相連的社區「一刀兩斷」，長期抬升沿線污染與噪音，並留下持續數十年的貧困與城市衰敗。</p>
+        </article>
+
+        <article class="case-card">
+          <div class="case-card-top">
+            <span class="case-city">紐奧良 New Orleans</span>
+            <span class="case-highway">I-10 高架路段</span>
+          </div>
+          <p class="case-body">高架州際公路直接壓在原本繁榮的林蔭大道之上，徹底削弱了傳統商業與居住街區的吸引力，成為美國都市歷史街區遭切割的典型傷痕。</p>
+        </article>
+
+        <article class="case-card">
+          <div class="case-card-top">
+            <span class="case-city">底特律與舊金山</span>
+            <span class="case-highway">I-75 / I-94 · 80 / 280</span>
+          </div>
+          <p class="case-body">底特律 I-75、I-94 直接切穿 Downtown 將居民吸往郊區；舊金山 80 號與 280 號亦以雙層高架貫穿最繁華市區（震後始拆除部分路段）。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 03: Pillar 2 - Automobile普及 & Hidden Subsidies -->
+    <section class="briefing-section reveal-section" aria-labelledby="sec-03-title">
+      <div class="dossier-bar">
+        <span class="dossier-pill">03 · 第二大核心支柱</span>
+        <span class="dossier-meta"><span class="en-meta">PILLAR 02 · AUTOMOBILE &amp; HIDDEN SUBSIDIES</span></span>
+      </div>
+      <h2 id="sec-03-title" class="section-heading">汽車為何與郊區互相鎖死？極低的使用門檻與看不見的「隱性補貼」</h2>
+
+      <div class="prose-col">
+        <p>許多人將郊區生活歸因於「美國人熱愛汽車」，但更準確的解釋是：<strong>汽車在美國既普及得極早，又讓駕駛者感受的使用成本極低</strong>。1908年福特推出第一款真正意義上的平民汽車 T 型車，流水線生產令售價從 1910 年的 780 美元一路暴跌至 1924 年的 290 美元（約合今日購買力 5,300 美元），普通工薪家庭也買得起。</p>
+        <p>與汽車相輔相成的是豐沛的本土石油資源與寬廣的郊區土地，修路、建停車場與私人車庫皆毫無阻力。即便 1970 年代爆發石油危機，美國人也沒有放棄開車，而是轉向更省油的日本豐田（Toyota）與本田（Honda）小型車，維持了對私家車的依賴。</p>
+      </div>
+
+      <div class="figure-card card-wrapper">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">「開車很便宜」的制度假象與自我強化循環模擬器</h3>
+            <p class="panel-subtitle">檢視 20 世紀初的普及里程碑，並切換現行補貼規則，觀察顯性帳單如何掩蓋隱性社會成本</p>
+          </div>
+        </div>
+
+        <div class="milestone-strip" aria-label="美國汽車普及歷史關鍵數字">
+          <div class="milestone-item">
+            <span class="milestone-year">1908 · T 型車問世</span>
+            <span class="milestone-num">1910: $780</span>
+            <span class="milestone-note">福特開啟平民汽車流水線大量生產時代</span>
+          </div>
+          <div class="milestone-item">
+            <span class="milestone-year">1924 · 價格暴跌 63%</span>
+            <span class="milestone-num">$290 / 輛</span>
+            <span class="milestone-note">折合今日約 $5,300 美元，工薪家庭可負擔</span>
+          </div>
+          <div class="milestone-item">
+            <span class="milestone-year">1927 · 停產累計銷量</span>
+            <span class="milestone-num">1,500 萬輛</span>
+            <span class="milestone-note">平均每 10 個美國家庭就有 7 戶擁有汽車</span>
+          </div>
+          <div class="milestone-item">
+            <span class="milestone-year">1970s · 石油危機</span>
+            <span class="milestone-num">豐田 / 本田</span>
+            <span class="milestone-note">未動搖駕車依賴，僅換成省油日系小車</span>
+          </div>
+        </div>
+
+        <div class="split-equal">
+          <div>
+            <h4 class="sub-heading">點擊切換制度條件，觀察成本如何被轉移：</h4>
+            <div class="toggle-list">
+              <button type="button" class="policy-toggle" id="tog-toll" aria-pressed="true" onclick="toggleSubsidy('toll')">
+                <span class="toggle-indicator" aria-hidden="true"></span>
+                <span>
+                  <span class="toggle-title">高速公路免直接過路費（僅靠汽油稅）</span>
+                  <span class="toggle-desc">駕駛者無須為市中心擁堵、污染與事故的外部成本額外付費。紐約曾推動擁堵費試圖內部化該成本，但於 2024 年遭州政府暫緩。</span>
+                </span>
+              </button>
+
+              <button type="button" class="policy-toggle" id="tog-parking" aria-pressed="true" onclick="toggleSubsidy('parking')">
+                <span class="toggle-indicator" aria-hidden="true"></span>
+                <span>
+                  <span class="toggle-title">最小停車位配建標準（Minimum Parking）</span>
+                  <span class="toggle-desc">法規強制建築附設大量車位，壓低了駕駛者的顯性停車支出，卻直接轉嫁並抬高了住宅與商業建築的居住與建設成本。</span>
+                </span>
+              </button>
+
+              <button type="button" class="policy-toggle" id="tog-oil" aria-pressed="true" onclick="toggleSubsidy('oil')">
+                <span class="toggle-indicator" aria-hidden="true"></span>
+                <span>
+                  <span class="toggle-title">低廉油價與寬廣郊區土地</span>
+                  <span class="toggle-desc">相較於人口稠密、能源高度依賴進口的歐洲與日本（如巴黎地鐵極高覆蓋率、東京視汽車為奢侈品），美國駕車邊際成本極低。</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="cost-meter-group" aria-live="polite">
+              <div class="meter-row">
+                <div class="meter-head">
+                  <span>駕駛者感受到的「顯性帳單」</span>
+                  <span class="index-num" id="val-visible">極低（享有補貼錯覺）</span>
+                </div>
+                <div class="meter-track">
+                  <div class="meter-fill meter-fill-visible" id="bar-visible" style="width: 28%;"></div>
+                </div>
+              </div>
+
+              <div class="meter-row">
+                <div class="meter-head">
+                  <span>未體現在帳單上的「社會外部成本」</span>
+                  <span class="index-num" id="val-hidden" style="color: var(--data-4);">高（擁堵、污染、事故）</span>
+                </div>
+                <div class="meter-track">
+                  <div class="meter-fill meter-fill-hidden" id="bar-hidden" style="width: 88%;"></div>
+                </div>
+              </div>
+
+              <div class="meter-row">
+                <div class="meter-head">
+                  <span>轉嫁至住宅與建築的「居住建造成本」</span>
+                  <span class="index-num" id="val-housing" style="color: var(--tertiary);">高（車位土地擠壓住宅）</span>
+                </div>
+                <div class="meter-track">
+                  <div class="meter-fill meter-fill-housing" id="bar-housing" style="width: 82%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="aside-box" id="subsidy-summary-box">
+              <h5 class="aside-box-title">自我強化的汽車與郊區閉環</h5>
+              <p id="subsidy-summary">當三項機制同時運作時：住郊區必須開車 → 更多人開車迫使城市修築更多道路與停車位 → 公共交通失去客源且房建成本上升 → 郊區駕車模式進一步被鎖定，既為郊區化前提，亦為不斷擴張的推手。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Pillar 3 - Incorporated Municipalities & Single-Family Zoning -->
+    <section class="briefing-section reveal-section" aria-labelledby="sec-04-title">
+      <div class="dossier-bar">
+        <span class="dossier-pill">04 · 第三大核心支柱（最常被忽視）</span>
+        <span class="dossier-meta"><span class="en-meta">PILLAR 03 · MUNICIPALITIES &amp; SINGLE-FAMILY ZONING</span></span>
+      </div>
+      <h2 id="sec-04-title" class="section-heading">「獨立王國」與單一家庭分區管制：用制度把理想社區與高門檻鎖進法律裡</h2>
+
+      <div class="prose-col">
+        <p>這是最有趣、卻也最常被忽略的深層原因：<strong>美國州法賦予公民成立「自治市」（Incorporated Municipalities）的權利</strong>。只要某區域的人口、面積與財政達到最低門檻，立場相似的居民就能投票或請願成立新市政府，進而擁有獨立的稅收體系、學區、土地規劃權與警政執法權。</p>
+        <p>對居民而言，這形成經濟學家所稱的<strong>「蒂博分類」（Tiebout Sorting）</strong>——透過「用腳投票」，家庭在空間上精準挑選最符合偏好的學區、稅率與治安組合。郊區比治理複雜的市中心更容易獨立建市，結果便是都會區被切割成數十甚至上百個面貌迥異的小王國。</p>
+      </div>
+
+      <div class="figure-card card-wrapper">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">大洛杉磯「百市拼圖」互動檢視：隔一條街，法律與治安可能完全不同</h3>
+            <p class="panel-subtitle">許多人誤以為洛杉磯是單一城市，實際上都會區內存在上百個自治市。點擊下方社區或「一街之隔」界線檢視制度差異</p>
+          </div>
+        </div>
+
+        <div class="metro-layout">
+          <div class="municipality-map" role="group" aria-label="大洛杉磯都會區自治市對照">
+            <button type="button" class="muni-tile" id="muni-sm" aria-pressed="true" onclick="selectMuni('sm')">
+              <div>
+                <span class="muni-name">聖莫尼卡</span>
+                <span class="muni-en">Santa Monica</span>
+              </div>
+              <span class="muni-tag">獨立財政與濱海土地政策</span>
+            </button>
+
+            <button type="button" class="muni-tile" id="muni-bh" aria-pressed="false" onclick="selectMuni('bh')">
+              <div>
+                <span class="muni-name">比佛利山莊</span>
+                <span class="muni-en">Beverly Hills</span>
+              </div>
+              <span class="muni-tag">獨立警政與嚴格治安豪宅區</span>
+            </button>
+
+            <div class="street-divider" aria-hidden="true">
+              <span>── 市界線：隔著一條馬路，警察權限、流浪漢驅離權與學區歸屬即完全不同 ──</span>
+            </div>
+
+            <button type="button" class="muni-tile" id="muni-irvine" aria-pressed="false" onclick="selectMuni('irvine')">
+              <div>
+                <span class="muni-name">爾灣</span>
+                <span class="muni-en">Irvine</span>
+              </div>
+              <span class="muni-tag">獨立學區與嚴謹土地管理</span>
+            </button>
+
+            <button type="button" class="muni-tile" id="muni-dtla" aria-pressed="false" onclick="selectMuni('dtla')">
+              <div>
+                <span class="muni-name">洛杉磯市中心區（對照）</span>
+                <span class="muni-en">Central City / Downtown</span>
+              </div>
+              <span class="muni-tag">人口稠密 · 治理負擔沉重</span>
+            </button>
+          </div>
+
+          <div class="figure-card" style="background: var(--surface-container);" aria-live="polite">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+              <span class="chip chip-gold" id="muni-badge">自治市樣本 · 地方自治傳統</span>
+              <span class="index-num" id="muni-code">INCORPORATED</span>
+            </div>
+            <h4 class="sub-heading" id="muni-title">聖莫尼卡（Santa Monica）</h4>
+            <p id="muni-desc" style="margin: 0 0 var(--space-md); font-size: 0.9375rem; color: var(--on-surface);">靠海的獨立自治市，在大洛杉磯都會區內擁有獨立的財政稅收與土地開發政策，無須與周邊高密度城區共用同一套市政預算。</p>
+            <div class="diag-metrics">
+              <div class="mini-stat" style="background: var(--surface-container-low);">
+                <span class="mini-stat-label">治理核心工具</span>
+                <span class="mini-stat-val" id="muni-power">獨立財政 · 土地立法</span>
+              </div>
+              <div class="mini-stat" style="background: var(--surface-container-low);">
+                <span class="mini-stat-label">蒂博分類效應</span>
+                <span class="mini-stat-val" id="muni-sorting">吸引重視濱海環境與自主財政居民</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="zoning-box">
+          <div class="panel-head" style="border-bottom: none; padding-bottom: 0; margin-bottom: var(--space-sm);">
+            <div>
+              <h4 class="sub-heading">分區管制核心：單一家庭住宅分區（Single-Family Zoning）的雙面效應</h4>
+              <p class="panel-subtitle">此制度在多數美國郊區佔據絕大部分土地——明確規定地塊只能建獨棟住宅，禁止公寓、連棟屋（Townhouse）等多戶住宅。</p>
+            </div>
+            <div class="btn-row" role="group" aria-label="Zoning 效應視角切換">
+              <button type="button" class="btn btn-subtle" id="btn-zone-pos" aria-pressed="true" onclick="selectZoning('pos')">正面保護效應</button>
+              <button type="button" class="btn btn-subtle" id="btn-zone-neg" aria-pressed="false" onclick="selectZoning('neg')">負面結構代價</button>
+            </div>
+          </div>
+
+          <div class="aside-box" id="zoning-panel" style="border-top-color: var(--data-3);">
+            <h5 class="aside-box-title" id="zoning-heading">保護低密度綠化與中產階級理想社區形態</h5>
+            <p id="zoning-text">透過法律鎖定每塊地只能蓋獨棟房屋，Single-Family Zoning 確保了郊區街道的寬敞、安靜與高綠化覆蓋率，避免公寓開發帶來的人口湧入與車流壓力，精準契合中產家庭對理想居住環境的想像。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Supporting Accelerants & Comparative Matrix -->
+    <section class="briefing-section reveal-section" aria-labelledby="sec-05-title">
+      <div class="dossier-bar">
+        <span class="dossier-pill">05 · 金融推手與魅力錨點</span>
+        <span class="dossier-meta"><span class="en-meta">HOUSING POLICY, AMENITY ANCHORS &amp; CULTURE</span></span>
+      </div>
+      <h2 id="sec-05-title" class="section-heading">房貸政策點燃戰後爆發潮，而美國市中心往往缺少留住富人的「魅力錨點」</h2>
+
+      <div class="split-narrative">
+        <div class="prose-col">
+          <p>除了三大核心支柱，還有兩股力量在背後推波助瀾。首先是<strong>聯邦住房金融政策</strong>：1950 至 1970 年代，聯邦住房局（FHA）的抵押貸款保險與針對退伍軍人的 <strong>GI Bill（退伍軍人法案）</strong>極大降低了購屋門檻，直接推動成片郊區住宅（Subdivision）的批量開發，讓普通家庭也能輕鬆擁有帶院子的獨棟屋。</p>
+          <p>其次是一個常被忽略的事實：<strong>美國許多城市的市中心本身就缺乏吸引力</strong>。經濟學家曾提出一個著名問題：「為什麼巴黎的市中心很富裕，而底特律的市中心卻很貧困？」答案就在於<strong>魅力錨點（Amenity Anchors）</strong>。歐洲與亞洲大城市歷經數百年累積，市中心擁有豐富歷史建築、文化設施與步行友好的街道——例如巴黎於 2016 至 2017 年將塞納河兩岸快速路改造為步行與公共空間，進一步鞏固市中心的吸引力。</p>
+          <p>反觀美國多數城市是在汽車時代才迅速完成城市化，缺乏悠久的歷史遺產與高品質公共空間，市中心往往顯得擁擠嘈雜。唯獨少數如紐約擁有<strong>中央公園（Central Park）</strong>這類高價值魅力錨點的城市，高收入人群才更願意留在市中心。</p>
+        </div>
+
+        <blockquote class="quote-card" style="margin: 0;">
+          <p class="quote-text">「在南加州，人們如何定義成功？只有在郊區擁有一棟帶院子甚至泳池的獨棟住宅、孩子能上九分公立學區或私立學校、一家人能打高爾夫或網球、家裡至少有兩三輛甚至五輛車——這樣的生活方式，才被視為成功。」</p>
+          <p class="quote-meta">—— 來自一位智庫工作者的觀察（有趣的是，提出這番評論的他本人其實住在市中心）。若住市中心小公寓並每天搭公車出行，在美國許多地方恐怕不被視為「成功」。</p>
+        </blockquote>
+      </div>
+
+      <div class="table-wrap">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th scope="col">比較維度</th>
+              <th scope="col">巴黎 / 東京（強市中心模式）</th>
+              <th scope="col">紐約（美國少數例外）</th>
+              <th scope="col">底特律 / 洛杉磯多數地區（典型郊區化）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>魅力錨點（Amenity Anchors）</strong></td>
+              <td>歷史街景、文化設施與步行空間極為豐富；巴黎更拆除塞納河沿岸快速路還地於民。</td>
+              <td>具備中央公園等高價值核心公共空間，文化與商業密度支撐市中心高吸引力。</td>
+              <td>多於汽車時代快速城市化，缺乏歷史建築與步行公共空間，市區顯得擁擠嘈雜。</td>
+            </tr>
+            <tr>
+              <td><strong>高速路與交通基礎</strong></td>
+              <td>高速路繞過外圍或採高密度軌道與步行為主（東京汽車屬奢侈品、巴黎地鐵覆蓋極高）。</td>
+              <td>東海岸高密度軌道交通骨幹，部分社區仍曾遭 Cross Bronx 等高速路切割。</td>
+              <td>州際高速直接切穿市中心；最小停車位標準與低油價進一步鎖死開車依賴。</td>
+            </tr>
+            <tr>
+              <td><strong>居住與制度結構</strong></td>
+              <td>市中心房價最高、富裕階層高度集中；中國城市亦普遍渴望居住市中心高樓。</td>
+              <td>高密度公寓仍具極高社會地位；2024 年嘗試推動擁堵費但遭州政府暫緩。</td>
+              <td>FHA 與 GI Bill 推動成片郊區開發；上百自治市加上 Single-Family Zoning 固化郊區格局。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 06: Future Variables & Synthesis -->
+    <section class="briefing-section reveal-section" aria-labelledby="sec-06-title">
+      <div class="dossier-bar">
+        <span class="dossier-pill">06 · 結語與未來變數</span>
+        <span class="dossier-meta"><span class="en-meta">FUTURE OUTLOOK · OPEN QUESTIONS</span></span>
+      </div>
+      <h2 id="sec-06-title" class="section-heading">美國的郊區化還會繼續嗎？三大現代變數正在考驗百年空間格局</h2>
+
+      <div class="prose-col">
+        <p>綜上所述，美國人的郊區生活是由<strong>州際高速公路的市區穿透式佈局</strong>、<strong>極低使用成本的汽車補貼循環</strong>、以及<strong>自治市與單一家庭分區制度</strong>三大支柱共同鑄就，並由戰後住房貸款與市中心魅力錨點的缺乏加速定型。面對未來，三股正在發酵的時代變數，將決定美國市中心會進一步衰落，還是迎來轉機。</p>
+      </div>
+
+      <div class="figure-card">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">未來變數互動推演：點擊檢視新趨勢如何與既有三大支柱碰撞</h3>
+            <p class="panel-subtitle">基於原講述末段提出的三項開放問題，對照既有結構的潛在張力</p>
+          </div>
+        </div>
+
+        <div class="future-grid" role="group" aria-label="未來變數選擇">
+          <button type="button" class="future-card-btn" id="fut-remote" aria-pressed="true" onclick="selectFuture('remote')">
+            <span class="index-num">變數 01</span>
+            <span class="future-title">遠程辦公普及</span>
+            <span class="future-sub">通勤必要性改變對空間半徑的拉扯</span>
+          </button>
+
+          <button type="button" class="future-card-btn" id="fut-climate" aria-pressed="false" onclick="selectFuture('climate')">
+            <span class="index-num">變數 02</span>
+            <span class="future-title">氣候變化壓力加劇</span>
+            <span class="future-sub">碳排與高耗能蔓延模式的代價浮現</span>
+          </button>
+
+          <button type="button" class="future-card-btn" id="fut-redev" aria-pressed="false" onclick="selectFuture('redev')">
+            <span class="index-num">變數 03</span>
+            <span class="future-title">城市再開發興起</span>
+            <span class="future-sub">修復被高速路切割的市中心宜居性</span>
+          </button>
+        </div>
+
+        <div class="aside-box" aria-live="polite">
+          <h4 class="aside-box-title" id="fut-detail-title">遠程辦公普及：減少市中心剛性通勤，卻可能雙向拉扯居住選擇</h4>
+          <p id="fut-detail-body">當人們不再需要每週五天上高速公路前往 Downtown 辦公，一方面原本依賴「白天上班」撐起人流的美國市中心商業區面臨空置與進一步衰落的風險；另一方面，遠郊「Drive until you qualify」的通勤門檻隨之降低，可能促使追求大空間與獨立學區的家庭向更外圍擴散。</p>
+        </div>
+      </div>
+
+      <aside class="aside-box">
+        <h3 class="aside-box-title">資料來源與專題說明</h3>
+        <p>本互動簡報之核心論點、歷史年份、政策制度與城市對照案例，皆整理自 YouTube 頻道「譚司空」影片《美國人為何愛住郊區【譚司空】》逐字稿內容，並以繁體中文重新編校結構化呈現。</p>
+      </aside>
+    </section>
+
+  </main>
+
+  <script>
+    // State objects
+    const urbanState = {
+      model: 'us',
+      usFocus: 'commute'
+    };
+
+    const subsidyState = {
+      toll: true,
+      parking: true,
+      oil: true
+    };
+
+    const muniData = {
+      sm: {
+        badge: `自治市樣本 · 濱海自主治理`,
+        code: `SANTA MONICA`,
+        title: `聖莫尼卡（Santa Monica）`,
+        desc: `位於大洛杉磯都會區濱海地帶的獨立自治市，擁有自身的財政預算與土地開發政策，能在都會區內獨立決定城市密度、公共空間與地方稅收運用。`,
+        power: `獨立財政 · 土地立法`,
+        sorting: `吸引重視濱海品質與地方公共服務的居民`
+      },
+      bh: {
+        badge: `自治市樣本 · 豪宅與治安管制`,
+        code: `BEVERLY HILLS`,
+        title: `比佛利山莊（Beverly Hills）`,
+        desc: `以高收入社群、嚴格治安管理與豪宅社區聞名。憑藉自治市地位，其警政資源與城市管理規範完全獨立於相鄰的洛杉磯市區，形成高度同質化的社區面貌。`,
+        power: `獨立警政 · 嚴格治安門檻`,
+        sorting: `吸引高度重視安全、私密與低密度豪宅的族群`
+      },
+      irvine: {
+        badge: `自治市樣本 · 學區優先典型`,
+        code: `IRVINE`,
+        title: `爾灣（Irvine）`,
+        desc: `在華人社群中頗受歡迎的南加州郊區自治市。最大吸引力在於高度獨立的優質公立學區與整體規劃的土地管理，完美體現了家庭透過「蒂博分類」用腳投票的結果。`,
+        power: `獨立學區 · 統一土地規劃`,
+        sorting: `吸引優先考量頂尖學區與安靜環境的家庭`
+      },
+      dtla: {
+        badge: `對照區域 · 非獨立高密度核心`,
+        code: `DOWNTOWN LA`,
+        title: `洛杉磯市中心區（對照）`,
+        desc: `相較於周邊上百個可各自精準篩選服務與稅率的郊區自治市，市中心人口結構複雜、治理負擔沉重，且被 I-5、I-10、I-405 等多條州際公路切割，在地方競爭中處於劣勢。`,
+        power: `跨區域綜合治理 · 負擔較重`,
+        sorting: `一街之隔往往出現截然不同的警政執法與街道面貌`
+      }
+    };
+
+    const zoningData = {
+      pos: {
+        borderColor: `var(--data-3)`,
+        title: `保護低密度綠化與中產階級理想社區形態`,
+        text: `透過法規鎖定地塊只能興建獨棟住宅，Single-Family Zoning 有效保留了郊區寬敞的院落、綠化空間與安靜街道，避免多戶公寓帶來的擁擠感，讓中產階級得以維持心目中的理想社區樣貌。`
+      },
+      neg: {
+        borderColor: `var(--data-4)`,
+        title: `鎖定社區形態、推高房價並加劇種族與階級分化`,
+        text: `禁止興建公寓與連棟屋（Townhouse）直接限制了住房供給的密度與多樣性，在土地稀缺區域推高房價門檻；同時使高收入與中低收入族群在空間上被制度性地隔離開來，固化了種族與階級分化。`
+      }
+    };
+
+    const futureData = {
+      remote: {
+        title: `遠程辦公普及：減少市中心剛性通勤，卻可能雙向拉扯居住選擇`,
+        body: `當員工不再需要每天行駛高速公路進入 Downtown 辦公，依賴日間上班族支撐的美國市中心可能面臨商業空置與活力下降的挑戰；同時，遠郊不再受制於每日通勤時間，或許會進一步放大郊區低密度住宅的空間誘因。`
+      },
+      climate: {
+        title: `氣候變化壓力加劇：無序蔓延與高耗能駕車模式的結構矛盾`,
+        body: `高密度公共交通與步行社區（如巴黎、東京）的人均交通碳排遠低於高度依賴私家車的郊區蔓延模式。當極端氣候與能源轉型壓力升高，缺乏定價機制的「隱性駕車補貼」將面臨更嚴峻的財政與環保檢視。`
+      },
+      redev: {
+        title: `城市再開發興起：試圖為美國市中心補回失落的「魅力錨點」`,
+        body: `借鑑巴黎 2016–2017 年將塞納河快速路轉為步行空間的成功經驗，以及美國本地的 Freeway Revolts（如波士頓 Big Dig），部分城市正嘗試修補被高速路切斷的市區縫隙；但受限於龐大車本位基建與郊區自治制度，轉型阻力依然可觀。`
+      }
+    };
+
+    function selectUrbanModel(model) {
+      urbanState.model = model;
+      const ids = [`btn-model-us`, `btn-model-paris`, `btn-model-tokyo`];
+      const map = { us: `btn-model-us`, paris: `btn-model-paris`, tokyo: `btn-model-tokyo` };
+      ids.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute(`aria-pressed`, id === map[model] ? `true` : `false`);
+      });
+      const usControls = document.getElementById(`us-layer-controls`);
+      if (usControls) {
+        usControls.style.display = model === `us` ? `flex` : `none`;
+      }
+      renderUrbanModel();
+    }
+
+    function setUsFocus(focus) {
+      urbanState.usFocus = focus;
+      const b1 = document.getElementById(`btn-us-commute`);
+      const b2 = document.getElementById(`btn-us-damage`);
+      if (b1) b1.setAttribute(`aria-pressed`, focus === `commute` ? `true` : `false`);
+      if (b2) b2.setAttribute(`aria-pressed`, focus === `damage` ? `true` : `false`);
+      renderUrbanModel();
+    }
+
+    function renderUrbanModel() {
+      const svg = document.getElementById(`urban-svg`);
+      const caption = document.getElementById(`svg-caption`);
+      const tag = document.getElementById(`model-tag`);
+      const headline = document.getElementById(`model-headline`);
+      const bullets = document.getElementById(`model-bullets`);
+      const routing = document.getElementById(`stat-routing`);
+      const core = document.getElementById(`stat-core`);
+      const asideTitle = document.getElementById(`model-aside-title`);
+      const asideBody = document.getElementById(`model-aside-body`);
+      if (!svg || !bullets) return;
+
+      if (urbanState.model === `us`) {
+        const isDamage = urbanState.usFocus === `damage`;
+        svg.innerHTML = `
+          <rect x="10" y="10" width="520" height="260" rx="6" class="svg-ring-suburb"></rect>
+          <text x="24" y="32" class="svg-label-muted">遠郊獨棟住宅區（數十英里外 · 橘郡 / 東洛杉磯）</text>
+          <ellipse cx="270" cy="145" rx="155" ry="92" class="svg-ring-inner"></ellipse>
+          <text x="155" y="72" class="svg-label-muted">傳統歷史街區與內環住宅</text>
+          ${isDamage ? `<ellipse cx="270" cy="145" rx="98" ry="62" class="svg-pollution"></ellipse>` : ``}
+          <rect x="218" y="112" width="104" height="66" rx="4" class="svg-ring-cbd"></rect>
+          <text x="270" y="142" text-anchor="middle" class="svg-label">市中心 CBD</text>
+          <text x="270" y="159" text-anchor="middle" class="svg-label-muted">${isDamage ? `夜晚空城 · 污染噪音` : `工作機會集中區`}</text>
+          <path d="M 18 145 L 522 145" class="svg-highway"></path>
+          <path d="M 270 18 L 270 262" class="svg-highway"></path>
+          ${!isDamage ? `
+            <path d="M 55 125 C 120 125, 165 130, 210 135" class="svg-commute-arrow"></path>
+            <polygon points="210,135 201,130 202,140" fill="var(--data-2)"></polygon>
+            <path d="M 485 165 C 420 165, 375 160, 330 155" class="svg-commute-arrow"></path>
+            <polygon points="330,155 339,150 338,160" fill="var(--data-2)"></polygon>
+            <text x="48" y="112" class="svg-mono">Drive until you qualify</text>
+          ` : `
+            <text x="342" y="100" class="svg-mono" fill="var(--data-4)">街區被 6-10 車道切斷</text>
+            <text x="342" y="198" class="svg-mono" fill="var(--data-4)">沿線兒童氣喘率顯著偏高</text>
+          `}
+        `;
+        if (caption) caption.textContent = isDamage
+          ? `圖示說明：紅線代表直接穿過市中心的雙層高架與十車道高速路，造成沿線污染、居民被迫搬遷與社區斷裂。`
+          : `圖示說明：高速路直連市中心與遠郊，讓上班族得以在數十英里外購買獨棟房屋再每日開車進城。`;
+        if (tag) tag.textContent = `美國模式 · 雙重作用機制`;
+        if (headline) headline.textContent = `直接切穿市中心：便利了遠郊駕車，卻摧毀了市區宜居性`;
+        bullets.innerHTML = `
+          <li><strong>空間穿刺：</strong>底特律 I-75/I-94、舊金山 80/280 雙層高架與紐約 Cross Bronx 直接貫穿密集街區。</li>
+          <li><strong>外移邏輯：</strong>「Drive until you qualify」讓家庭以車程換取遠郊大房與學區。</li>
+          <li><strong>市區代價：</strong>噪音與廢氣抬升（洛杉磯高速旁兒童哮喘率高於平均），市中心退化為白天上班、夜晚空曠。</li>
+        `;
+        if (routing) routing.textContent = `直穿市中心高密度核心`;
+        if (core) core.textContent = `中產外移 · 辦公為主`;
+        if (asideTitle) asideTitle.textContent = `反高速公路運動（Freeway Revolts）的局限`;
+        if (asideBody) asideBody.textContent = `波士頓「大開挖（Big Dig）」與舊金山震後拆除部分高架路雖具象徵意義，但面對全美 4 萬英里以上的龐大高速路網，整體結構扭轉仍有限。`;
+      } else if (urbanState.model === `paris`) {
+        svg.innerHTML = `
+          <rect x="10" y="10" width="520" height="260" rx="6" class="svg-ring-suburb"></rect>
+          <text x="24" y="32" class="svg-label-muted">外圍環線與近郊</text>
+          <ellipse cx="270" cy="145" rx="205" ry="102" class="svg-highway-bypass"></ellipse>
+          <text x="270" y="57" text-anchor="middle" class="svg-mono">高速公路繞過城市外圍</text>
+          <ellipse cx="270" cy="145" rx="135" ry="74" class="svg-ring-inner"></ellipse>
+          <path d="M 145 152 Q 270 118 395 152" class="svg-pedestrian"></path>
+          <text x="270" y="128" text-anchor="middle" class="svg-label">塞納河兩岸步行與公共空間（2016–2017 改造）</text>
+          <text x="270" y="168" text-anchor="middle" class="svg-label-muted">歷史建築街景 · 高覆蓋地鐵公車 · 富裕人群集中核心區</text>
+        `;
+        if (caption) caption.textContent = `圖示說明：巴黎高速路繞行外圍，並於 2016–2017 年將塞納河右岸與部分左岸快速路改造為步行空間。`;
+        if (tag) tag.textContent = `歐洲模式 · 歷史核心保留`;
+        if (headline) headline.textContent = `犧牲部分駕車通勤效率，換取市中心完整街道與長久繁榮`;
+        bullets.innerHTML = `
+          <li><strong>外圍繞行：</strong>高速公路多繞過城市邊緣，避免將歷史社區一刀兩斷。</li>
+          <li><strong>去快速路化：</strong>2016 至 2017 年巴黎分階段將塞納河兩岸快速路改造成步行與公共空間。</li>
+          <li><strong>高公交覆蓋：</strong>地鐵與公車密度極高，汽車並非日常必需品，富裕人群仍集中於市中心。</li>
+        `;
+        if (routing) routing.textContent = `繞過城市外圍邊緣`;
+        if (core) core.textContent = `最昂貴且最理想的居住地`;
+        if (asideTitle) asideTitle.textContent = `魅力錨點（Amenity Anchors）的複利效應`;
+        if (asideBody) asideBody.textContent = `優美的歷史街景與豐富文化設施讓巴黎市中心始終具備不可替代的居住魅力，成為高收入家庭的首選。`;
+      } else {
+        svg.innerHTML = `
+          <rect x="10" y="10" width="520" height="260" rx="6" class="svg-ring-suburb"></rect>
+          <text x="24" y="32" class="svg-label-muted">都會外圍圈</text>
+          <ellipse cx="270" cy="145" rx="195" ry="98" class="svg-highway-bypass"></ellipse>
+          <ellipse cx="270" cy="145" rx="125" ry="70" class="svg-ring-inner"></ellipse>
+          <line x1="65" y1="145" x2="475" y2="145" class="svg-rail"></line>
+          <line x1="270" y1="38" x2="270" y2="252" class="svg-rail"></line>
+          <line x1="125" y1="65" x2="415" y2="225" class="svg-rail"></line>
+          <line x1="415" y1="65" x2="125" y2="225" class="svg-rail"></line>
+          <circle cx="270" cy="145" r="38" class="svg-ring-cbd"></circle>
+          <text x="270" y="142" text-anchor="middle" class="svg-label">東京核心</text>
+          <text x="270" y="158" text-anchor="middle" class="svg-label-muted">房價高企</text>
+          <text x="270" y="232" text-anchor="middle" class="svg-mono" fill="var(--data-3)">高密度軌道交通 ＋ 步行街道為主導</text>
+        `;
+        if (caption) caption.textContent = `圖示說明：東京雖有中心區高架高速，但整體通勤完全由高密度軌道與步行系統承載，大幅降低對地面社區的切割。`;
+        if (tag) tag.textContent = `東亞模式 · 軌道導向高密度`;
+        if (headline) headline.textContent = `高密度軌道取代汽車依賴，靠近核心區的房價居高不下`;
+        bullets.innerHTML = `
+          <li><strong>軌道骨幹：</strong>絕大多數居民依賴公共交通完成日常通勤，私家車在城市中反而屬於奢侈品。</li>
+          <li><strong>資源約束：</strong>人口稠密且能源依賴進口，無法複製美國式的低邊際駕車成本與寬廣私人車庫。</li>
+          <li><strong>居住偏好：</strong>如同中國城市對核心高樓的偏好，靠近城市核心地段始終是最具價值的居住選擇。</li>
+        `;
+        if (routing) routing.textContent = `軌道與步行為主、減少地面切割`;
+        if (core) core.textContent = `核心區房價長期居高不下`;
+        if (asideTitle) asideTitle.textContent = `為何歐亞模式難以在美國複製？`;
+        if (asideBody) asideBody.textContent = `除了歷史積澱差異，美國本土豐沛的石油、廉價廣闊的土地與不收費高速路，讓私家車邊際成本被制度性地壓低。`;
+      }
+    }
+
+    function toggleSubsidy(key) {
+      subsidyState[key] = !subsidyState[key];
+      const btnId = key === `toll` ? `tog-toll` : (key === `parking` ? `tog-parking` : `tog-oil`);
+      const btn = document.getElementById(btnId);
+      if (btn) btn.setAttribute(`aria-pressed`, subsidyState[key] ? `true` : `false`);
+      updateSubsidyReadout();
+    }
+
+    function updateSubsidyReadout() {
+      const count = (subsidyState.toll ? 1 : 0) + (subsidyState.parking ? 1 : 0) + (subsidyState.oil ? 1 : 0);
+      const barVisible = document.getElementById(`bar-visible`);
+      const barHidden = document.getElementById(`bar-hidden`);
+      const barHousing = document.getElementById(`bar-housing`);
+      const valVisible = document.getElementById(`val-visible`);
+      const valHidden = document.getElementById(`val-hidden`);
+      const valHousing = document.getElementById(`val-housing`);
+      const summary = document.getElementById(`subsidy-summary`);
+
+      // Compute illustrative proportional widths grounded in the active mechanisms
+      const visiblePct = 85 - (subsidyState.toll ? 24 : 0) - (subsidyState.parking ? 18 : 0) - (subsidyState.oil ? 15 : 0);
+      const hiddenPct = 20 + (subsidyState.toll ? 45 : 0) + (subsidyState.oil ? 23 : 0);
+      const housingPct = 28 + (subsidyState.parking ? 54 : 0);
+
+      if (barVisible) barVisible.style.width = `${visiblePct}%`;
+      if (barHidden) barHidden.style.width = `${hiddenPct}%`;
+      if (barHousing) barHousing.style.width = `${housingPct}%`;
+
+      if (valVisible) {
+        valVisible.textContent = count === 3
+          ? `極低（享有補貼錯覺）`
+          : (count === 0 ? `反映真實成本（開車門檻顯著上升）` : `中等偏低（部分成本仍被隱藏）`);
+      }
+      if (valHidden) {
+        valHidden.textContent = subsidyState.toll
+          ? `高（擁堵、污染、事故未入帳）`
+          : `顯著降低（外部成本已部分內部化）`;
+      }
+      if (valHousing) {
+        valHousing.textContent = subsidyState.parking
+          ? `高（強制車位推升房價與建造成本）`
+          : `回歸彈性（減少無謂車位土地擠壓）`;
+      }
+      if (summary) {
+        if (count === 3) {
+          summary.textContent = `當三項機制同時運作時：住郊區必須開車 → 更多人開車迫使城市修築更多道路與停車位 → 公共交通失去客源且房建成本上升 → 郊區駕車模式進一步被鎖定，既為郊區化前提，亦為不斷擴張的推手。`;
+        } else if (count === 0) {
+          summary.textContent = `若取消過路費豁免（如推動擁堵費）、鬆綁最小停車位配建並面對高油價，駕駛者將直接承擔真實通勤成本，住宅建設成本亦能釋放，削弱單一郊區駕車循環。`;
+        } else {
+          summary.textContent = `目前已關閉部分補貼條件：任何單一改革（例如僅推動紐約擁堵費，卻保留最小停車位配建或低油價），仍容易受到其餘結構因素掣肘，顯示「汽車—郊區」循環具備強大的系統慣性。`;
+        }
+      }
+    }
+
+    function selectMuni(key) {
+      const keys = [`sm`, `bh`, `irvine`, `dtla`];
+      keys.forEach(function(k) {
+        const el = document.getElementById(`muni-${k}`);
+        if (el) el.setAttribute(`aria-pressed`, k === key ? `true` : `false`);
+      });
+      const d = muniData[key];
+      if (!d) return;
+      const badge = document.getElementById(`muni-badge`);
+      const code = document.getElementById(`muni-code`);
+      const title = document.getElementById(`muni-title`);
+      const desc = document.getElementById(`muni-desc`);
+      const power = document.getElementById(`muni-power`);
+      const sorting = document.getElementById(`muni-sorting`);
+
+      if (badge) badge.textContent = d.badge;
+      if (code) code.textContent = d.code;
+      if (title) title.textContent = d.title;
+      if (desc) desc.textContent = d.desc;
+      if (power) power.textContent = d.power;
+      if (sorting) sorting.textContent = d.sorting;
+    }
+
+    function selectZoning(side) {
+      const bPos = document.getElementById(`btn-zone-pos`);
+      const bNeg = document.getElementById(`btn-zone-neg`);
+      if (bPos) bPos.setAttribute(`aria-pressed`, side === `pos` ? `true` : `false`);
+      if (bNeg) bNeg.setAttribute(`aria-pressed`, side === `neg` ? `true` : `false`);
+
+      const d = zoningData[side];
+      const panel = document.getElementById(`zoning-panel`);
+      const heading = document.getElementById(`zoning-heading`);
+      const text = document.getElementById(`zoning-text`);
+      if (!d) return;
+      if (panel) panel.style.borderTopColor = d.borderColor;
+      if (heading) heading.textContent = d.title;
+      if (text) text.textContent = d.text;
+    }
+
+    function selectFuture(key) {
+      const keys = [`remote`, `climate`, `redev`];
+      keys.forEach(function(k) {
+        const el = document.getElementById(`fut-${k}`);
+        if (el) el.setAttribute(`aria-pressed`, k === key ? `true` : `false`);
+      });
+      const d = futureData[key];
+      if (!d) return;
+      const title = document.getElementById(`fut-detail-title`);
+      const body = document.getElementById(`fut-detail-body`);
+      if (title) title.textContent = d.title;
+      if (body) body.textContent = d.body;
+    }
+
+    // Initialize default views & IntersectionObserver for section reveals
+    document.addEventListener(`DOMContentLoaded`, function() {
+      renderUrbanModel();
+      updateSubsidyReadout();
+
+      const revealEls = document.querySelectorAll(`.reveal-section`);
+      if (`IntersectionObserver` in window) {
+        const observer = new IntersectionObserver(function(entries, obs) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add(`is-visible`);
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        revealEls.forEach(function(el) {
+          observer.observe(el);
+        });
+      } else {
+        revealEls.forEach(function(el) {
+          el.classList.add(`is-visible`);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
